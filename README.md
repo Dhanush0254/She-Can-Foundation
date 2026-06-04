@@ -59,28 +59,16 @@ This is a Full Stack Development project created for the "She Can Foundation" in
    npm run dev
    ```
 
-## Deployment
+## Deployment (Render)
 
-### Frontend (Vercel)
-1. Push your code to GitHub.
-2. Go to [Vercel](https://vercel.com/) and import your repository.
-3. Set the **Root Directory** to `frontend`.
-4. The Build Command (`npm run build`) and Output Directory (`dist`) will be automatically detected.
-5. Deploy!
+This project is fully configured to be deployed on [Render](https://render.com/) using the included `render.yaml` Blueprint.
 
-*(Note: After deploying the backend, update the `http://localhost:5000` URLs in `frontend/src/pages/*.jsx` to your deployed backend URL).*
-
-### Backend (Render)
-1. Push your code to GitHub.
-2. Go to [Render](https://render.com/) and create a new **Web Service**.
-3. Connect your repository and set the **Root Directory** to `backend`.
-4. Set the Build Command to `npm install` and the Start Command to `node index.js`.
-5. Under Environment Variables, add:
-   - `MONGODB_URI` (Your MongoDB Atlas connection string)
-   - `JWT_SECRET`
-   - `ADMIN_USERNAME`
-   - `ADMIN_PASSWORD`
-6. Deploy!
+1. Push your code to a GitHub repository.
+2. Go to your Render Dashboard and click **New > Blueprint**.
+3. Connect your GitHub repository.
+4. Render will automatically detect the `render.yaml` file and set up both the **Frontend (Static Site)** and **Backend (Web Service)** for you!
+5. *Important*: Once the services are created, go to the Backend service settings in Render, navigate to "Environment", and paste your MongoDB Atlas connection string into the `MONGODB_URI` environment variable.
+6. (Optional) Once deployed, update the `http://localhost:5000` fetch URLs in `frontend/src/pages/*.jsx` to point to your new live backend URL on Render, then trigger a manual deploy for the frontend in the Render dashboard.
 
 ## Technologies Used
 - **Frontend**: React, Vite, React Router, React Icons, Vanilla CSS
